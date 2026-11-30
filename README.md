@@ -17,15 +17,17 @@ describe the experiment rather than a version number.
 | Notebook | Role |
 |----------|------|
 | [local_learning_offline.ipynb](notebooks/local_learning_offline.ipynb) | Active offline experiment: explicitly executed full-batch updates with clamped currents (teaching parameter lambda = 1), weight development through 100,000 updates, and comparison with the paper's reference. Previously named `weight_development.ipynb`. |
+| [local_learning_online.ipynb](notebooks/local_learning_online.ipynb) | Online updates along a shared Brownian head-direction trajectory: clamped nu = 1 and coupled fast/slow dynamics at nu = 0.5. Saves resumable checkpoints and COM-sorted weight/difference grids. Full runs remain unexecuted; use `LOCAL_LEARNING_ONLINE_SMOKE=1` for a 1 s engineering check on the same N = 1000 model. |
 | [predictive_rule.ipynb](notebooks/predictive_rule.ipynb) | Earlier minibatch experiments with teaching parameters 1 and 0.5 and update-noise conditions. Produces the saved model used by the offline experiment. |
 | [weight_matrix_analyses.ipynb](notebooks/weight_matrix_analyses.ipynb) | Original paper analyses, followed by a clearly labelled **Our extension** section showing two independent noise realizations separately. |
 
 The unused `power_law.ipynb` was removed after checking that no other notebook
 depends on it. Its committed versions remain in Git history.
 
-The new online experiment will use `notebooks/local_learning_online.ipynb` once
-its equations and simulation protocol are supplied. It will be a separate
-notebook, preserving the offline experiment for comparison.
+The offline and online experiments use separate notebooks and output directories.
+The online notebook documents the clamped approximation at nu = 1 and defines
+Brownian lap counts explicitly; it shares the saved source model with the offline
+notebook. Its generated files go to `notebooks/local_learning_online_outputs/`.
 
 Existing result directories keep their names so saved runs remain usable:
 `notebooks/predictive_rule_outputs/`, `notebooks/weight_development_outputs/`,
