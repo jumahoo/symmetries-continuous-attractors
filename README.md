@@ -7,6 +7,34 @@ Haim Sompolinsky.
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21829584.svg)](https://doi.org/10.5281/zenodo.21829584)
 
+## Julian Hoyer's local-learning experiments
+
+This branch, `experiments/local-learning`, adds Julian Hoyer's experiments to
+the paper's code. The original paper notebooks are listed separately below.
+Experiment versions are recorded as Git commits on this branch; notebook filenames
+describe the experiment rather than a version number.
+
+| Notebook | Role |
+|----------|------|
+| [local_learning_offline.ipynb](notebooks/local_learning_offline.ipynb) | Active offline experiment: explicitly executed full-batch updates with clamped currents (teaching parameter lambda = 1), weight development through 100,000 updates, and comparison with the paper's reference. Previously named `weight_development.ipynb`. |
+| [predictive_rule.ipynb](notebooks/predictive_rule.ipynb) | Earlier minibatch experiments with teaching parameters 1 and 0.5 and update-noise conditions. Produces the saved model used by the offline experiment. |
+| [weight_matrix_analyses.ipynb](notebooks/weight_matrix_analyses.ipynb) | Original paper analyses, followed by a clearly labelled **Our extension** section showing two independent noise realizations separately. |
+
+The unused `power_law.ipynb` was removed after checking that no other notebook
+depends on it. Its committed versions remain in Git history.
+
+The new online experiment will use `notebooks/local_learning_online.ipynb` once
+its equations and simulation protocol are supplied. It will be a separate
+notebook, preserving the offline experiment for comparison.
+
+Existing result directories keep their names so saved runs remain usable:
+`notebooks/predictive_rule_outputs/`, `notebooks/weight_development_outputs/`,
+`notebooks/power_law_outputs/` and `notebooks/weight_matrix_analyses_outputs/`.
+These generated files are ignored by Git. Committed notebooks can contain
+embedded figures, while their simulation caches stay local. Renaming a notebook
+does not require rerunning its simulations. Experiments do not modify `ring/`
+or write to the paper's `data/` directory.
+
 ## Abstract
 
 A core challenge in neuroscience is reconciling idealized models with experimental data.
